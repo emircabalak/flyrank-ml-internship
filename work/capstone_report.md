@@ -65,6 +65,31 @@ Source: `w07_action_playbook.ipynb`.
 
 Clone the repo and run `work/notebooks/capstone.ipynb` top to bottom on the committed data; it rebuilds every number and both charts. The weekly notebooks hold each step, and `work/experiments/run_experiments.py` with `ledger.jsonl` and `lockbox.json` are the search receipts. Splits use fixed seeds.
 
+## 8a. Follow-up (Nov 2026): how much of this is regression to the mean?
+
+The label compares the last 30 days with the previous 30, and the previous-30-day traffic columns are
+features. A page that had an unusually good previous month tends to fall back no matter what its content
+is, so part of the skill above could be regression to the mean rather than anything about the page.
+`work/experiments/mean_reversion_check.py` tests this on the same dev clients, 30 seeded client folds and
+the same 6-client lockbox:
+
+| model | CV AUC | CV P@50 | lockbox AUC | lockbox P@50 |
+|---|---|---|---|---|
+| shipped model (all safe signals) | 0.627 ± 0.032 | 0.844 | 0.668 | 0.84 |
+| previous-30-day traffic only (3 columns) | 0.623 ± 0.048 | 0.809 | 0.627 | 0.82 |
+| everything except previous-30-day traffic | 0.508 ± 0.069 | 0.630 | 0.581 | 0.64 |
+
+Full minus traffic-only, paired over folds: AUC +0.004 (95% CI −0.009 to +0.018), P@50 +0.035
+(+0.009 to +0.061).
+
+So most of the ranking skill is mean reversion. A three-column model of last month's traffic matches the
+full model's AUC, and content, age and keyword signals alone are close to chance. They add a small,
+real lift at the top of the list (about 2 more correct pages in 50). This doesn't make the refresh list
+useless, since "pages coming off a spike" is a genuine thing for an editor to look at. But it changes the
+claim. The model mostly finds pages that had an unusually good previous month, and it is not evidence that
+content features predict decline. A fair test of content signals needs a label that doesn't share a
+window with the features, for example decline measured against a longer baseline.
+
 ## 9. Acknowledgments and data credit
 
 Built on the FlyRank ML Internship dataset, linking to **https://flyrank.ai**. Naming the data source is standard practice and tells readers this is real search data, used in disguised form.
