@@ -21,8 +21,8 @@ You can use any tools you want. This list is the recommended zero-budget stack b
 |---|---|---|---|
 | Code editor | [VS Code](https://code.visualstudio.com/docs/supporting/faq) | [Cursor Hobby](https://cursor.com/pricing) | VS Code is free for private and commercial use. Cursor Hobby is free with limited Agent requests and Tab completions. |
 | Git + repo | [GitHub Free](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) | GitLab Free | GitHub Free supports unlimited public/private repos with limits on some advanced features. |
-| Main AI assistant | [Claude Free](https://claude.com/pricing) | ChatGPT Free, Gemini app | Good for explanation, critique, writing, and code review. Free usage is limited. |
-| Cross-check model | [ChatGPT Free](https://chatgpt.com/pricing/) or Gemini | Claude Free | Use a second model to challenge assumptions and catch weak reasoning. |
+| Main AI assistant | [ChatGPT Free](https://chatgpt.com/pricing/) | Gemini app | Good for explanation, critique, writing, and code review. Free usage is limited. |
+| Cross-check model | Gemini app | Any other free chat assistant | Use a second model to challenge assumptions and catch weak reasoning. |
 | Free model API | [Gemini API free tier](https://ai.google.dev/gemini-api/docs/pricing) | [Groq free API limits](https://console.groq.com/docs/rate-limits) | Use for programmatic model calls. Gemini/Groq limits are model/account dependent. Do not send private data. |
 | Coding agent | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | [GitHub Copilot Free](https://github.com/features/copilot/plans) | Gemini CLI is a strong no-cost default; Copilot Free is useful inside the editor. |
 | Python notebooks | Local Jupyter or [Google Colab](https://research.google.com/colaboratory/faq.html) | Kaggle notebooks if your account quota allows | Colab is free but has dynamic limits and no guaranteed GPU. |
@@ -50,7 +50,6 @@ Most ML capstones do not need a paid API, paid GPU, paid vector database, or pai
 
 | Tool | Best use | Avoid using it for |
 |---|---|---|
-| Claude Free | Explaining concepts, reviewing claims, writing cleaner reports | Large repeated batch jobs |
 | ChatGPT Free | Second opinion, code review, alternative framing | Assuming it is always available or unlimited |
 | Gemini API | Free programmatic model calls | Uploading private/raw data |
 | Gemini CLI | Code edits, repo questions, local workflow help | Treating output as reviewed code without testing |
@@ -75,8 +74,8 @@ These are optional. The internship should still be doable without student verifi
 
 ## Do Not Pay For
 
-- ChatGPT Plus or Claude Pro just for this program.
-- Claude Code or any paid coding-agent subscription.
+- ChatGPT Plus or any other paid chat plan just for this program.
+- Any paid coding-agent subscription.
 - Paid model API credits before using Gemini API, Groq, or local models.
 - GPU rentals before trying local CPU/small-model work and Colab.
 - Paid vector databases; use local DuckDB/Postgres or Supabase/Neon free tiers.

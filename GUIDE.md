@@ -116,16 +116,16 @@ Open notebook → GitHub tab* → your repo — see `SETUP.md`, Moment 1.
 
 ## 6. Working with an AI assistant
 
-This repo ships its own **skill library** for AI coding assistants (Claude Code, Cursor, Codex,
-ChatGPT — any of them). Start every task by telling your assistant:
+This repo ships its own **skill library** for AI coding assistants (Cursor, Codex,
+ChatGPT or any other). Start every task by telling your assistant:
 
 > Read `skills/README.md`, then load the ONE skill this assignment names on its card.
 
 The router in `skills/README.md` maps every task to its skill. Load one skill at a time — never
 all of them (your assistant's memory is small, and stuffing it makes it worse, not better).
 Using a chat-only assistant in the browser? Open the skill file on GitHub and paste its content
-into your chat first. Repo-reading agents find the router automatically through `AGENTS.md` and
-`CLAUDE.md` at the repo root.
+into your chat first. Repo-reading agents find the router automatically through `AGENTS.md` at
+the repo root.
 
 ## 7. FAQ — the questions everyone asks
 
